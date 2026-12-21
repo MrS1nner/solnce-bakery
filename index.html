@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Солнце — городская кофейня-пекарня</title>
+<meta name="description" content="Демонстрационный сайт кофейни-пекарни «Солнце». Меню выпечки, десертов и кофе, корзина и выбор времени самовывоза.">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="script" href="app.js">
+<link rel="preload" href="fonts/lora-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2042%22%20fill%3D%22none%22%20stroke%3D%22%23bf421d%22%20color%3D%22%23bf421d%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M14%2036a18%2018%200%200%201%2036%200Z%22%20fill%3D%22currentColor%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M2%2039h60M2%2031l6%201M6%2020l6%204M13%2011l5%206M22%206l3%207M32%203v9M42%206l-3%207M51%2011l-5%206M58%2020l-6%204M62%2031l-6%201%22%20stroke-width%3D%223.6%22%2F%3E%3C%2Fsvg%3E">
+<link rel="canonical" href="https://mrs1nner.github.io/solnce-bakery/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Солнце">
+<meta property="og:title" content="Солнце — городская кофейня-пекарня">
+<meta property="og:description" content="Демонстрационный сайт кофейни-пекарни «Солнце». Меню выпечки, десертов и кофе, корзина и выбор времени самовывоза.">
+<meta property="og:url" content="https://mrs1nner.github.io/solnce-bakery/">
+<meta property="og:image" content="https://mrs1nner.github.io/solnce-bakery/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Круассан и капучино у солнечного окна">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Солнце — городская кофейня-пекарня">
+<meta name="twitter:description" content="Демонстрационный сайт кофейни-пекарни «Солнце». Меню выпечки, десертов и кофе, корзина и выбор времени самовывоза.">
+<meta name="twitter:image" content="https://mrs1nner.github.io/solnce-bakery/images/share.jpg">
+<meta name="twitter:image:alt" content="Круассан и капучино у солнечного окна">
+</head>
+<body id="home">
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="sun" viewBox="0 0 64 42"><path d="M14 36a18 18 0 0 1 36 0Z" fill="currentColor" stroke="none"/><path d="M2 39h60M2 31l6 1M6 20l6 4M13 11l5 6M22 6l3 7M32 3v9M42 6l-3 7M51 11l-5 6M58 20l-6 4M62 31l-6 1" stroke-width="3.6"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3ZM8 10V6a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol></defs></svg>
+<header><div class="wrap bar"><a class="logo" href="#home"><svg><use href="#sun"/></svg>Солнце</a>
+<nav id="nav"><a href="#menu">Меню</a><a href="#about">О кофейне</a><a href="#visit">Как нас найти</a></nav>
+<button id="basket"><svg><use href="#bag"/></svg>Корзина <b id="count">0</b></button><button id="burger" aria-label="Навигация" aria-expanded="false" aria-controls="nav"><span></span></button></div></header><div id="shade" aria-hidden="true"></div>
+<main>
+<section class="wrap hero">
+<div class="intro"><div class="label">Кофейня-пекарня</div>
+<h1>Доброе утро,<br><em>город!</em><svg viewBox="0 0 75 75"><path d="M7 36Q10 22 17 6M21 45Q37 28 52 20M29 60Q50 55 68 55"/></svg></h1>
+<p>Печём круассаны и варим кофе с восьми утра. Заглядывайте на завтрак или закажите с собой.</p>
+<a class="cta" href="#menu">Смотреть меню</a>
+<div class="info"><a href="#visit"><svg><use href="#pin"/></svg>Екатеринбург, ул. Тихая, 12</a><span><svg><use href="#clock"/></svg>8:00–21:00</span></div></div>
+<div class="photo"><picture><source type="image/avif" srcset="images/morning-480.avif 480w, images/morning-768.avif 768w, images/morning-960.avif 960w, images/morning-1200.avif 1200w, images/morning-1536.avif 1536w" sizes="(max-width:540px) 119vw, (max-width:780px) 108vw, (max-width:959px) 81vw, (max-width:1100px) 65vw, min(61vw, 910px)"><img fetchpriority="high" width="1536" height="1024" srcset="images/morning-480.webp 480w, images/morning-768.webp 768w, images/morning-960.webp 960w, images/morning-1200.webp 1200w, images/morning.webp 1536w" sizes="(max-width:540px) 119vw, (max-width:780px) 108vw, (max-width:959px) 81vw, (max-width:1100px) 65vw, min(61vw, 910px)" src="images/morning.webp" alt="Слоёный круассан и капучино в лучах утреннего солнца"></picture>
+<svg class="stamp" viewBox="0 0 160 160" aria-hidden="true"><path id="edge" fill="#ffca57" stroke="none"/><path id="ring" stroke="none" d="M80 80m-53 0a53 53 0 1 1 106 0a53 53 0 1 1-106 0"/>
+<text><textPath href="#ring" textLength="332">СВЕЖАЯ ВЫПЕЧКА • КАЖДЫЙ ДЕНЬ • </textPath></text>
+<g id="rays"></g><circle cx="80" cy="80" r="26"/><path d="M73 72v6M87 72v6M68 85q12 16 24 0"/></svg></div>
+</section>
+<section id="menu"><div class="wrap"><div class="heading"><h2>Наше меню</h2><div id="tabs"></div></div><div id="grid"></div></div></section>
+<section class="wrap story" id="about">
+ <div class="frame"><picture><source type="image/avif" srcset="images/inside-540.avif 540w, images/inside-768.avif 768w, images/inside-1080.avif 1080w, images/inside-1440.avif 1440w" sizes="(max-width:540px) 130vw, (max-width:780px) 94vw, (max-width:1100px) 720px, min(60vw, 896px)"><img loading="lazy" decoding="async" fetchpriority="low" width="1440" height="960" srcset="images/inside-540.webp 540w, images/inside-768.webp 768w, images/inside-1080.webp 1080w, images/inside.webp 1440w" sizes="(max-width:540px) 130vw, (max-width:780px) 94vw, (max-width:1100px) 720px, min(60vw, 896px)" src="images/inside.webp" alt="Столики у высоких окон и витрина со свежей выпечкой в «Солнце»"></picture></div>
+ <div class="copy"><div class="label">О кофейне</div>
+ <h2>У окна или<br><em>с собой?</em></h2>
+ <p>К восьми достаём из печи первые круассаны. В это время у окна уже солнечно, а в зале ещё тихо.</p>
+ <p>Можно остаться с чашкой кофе и книгой. А если пора на работу, соберём завтрак к вашему приходу.</p>
+ <a href="#menu" class="cta">Собрать завтрак</a></div>
+</section>
+<section id="visit"><div class="wrap">
+ <h2>Как нас <em>найти</em></h2>
+ <div class="details">
+ <div><svg><use href="#pin"/></svg><div>Екатеринбург, ул. Тихая, 12<p>Вход со стороны сквера</p></div></div>
+ <div><svg><use href="#clock"/></svg><div>Ежедневно с 8:00 до 21:00<p>Самовывоз до 20:45</p></div></div>
+ <div><svg viewBox="0 0 24 24"><path d="M4 3h4l2 5-3 2q2 5 7 7l2-3 5 2v4q0 2-4 1Q5 18 3 7q-1-4 1-4Z"/></svg><div>+7 (000) 000-00-00<p>Демонстрационный номер</p></div></div>
+ </div>
+ <div class="frame"><picture><source type="image/avif" srcset="images/outside-384.avif 384w, images/outside-540.avif 540w, images/outside-768.avif 768w, images/outside-1080.avif 1080w, images/outside-1440.avif 1440w" sizes="(max-width:780px) 94vw, (max-width:1000px) 92vw, min(88vw, 1320px)"><img loading="lazy" decoding="async" fetchpriority="low" width="1440" height="960" srcset="images/outside-384.webp 384w, images/outside-540.webp 540w, images/outside-768.webp 768w, images/outside-1080.webp 1080w, images/outside.webp 1440w" sizes="(max-width:780px) 94vw, (max-width:1000px) 92vw, min(88vw, 1320px)" src="images/outside.webp" alt="Вход под вывеской «Солнце» между двумя окнами с красной геранью"></picture></div>
+</div></section></main>
+<footer><div class="wrap foot"><a class="logo" href="#home"><svg><use href="#sun"/></svg>Солнце</a><small>Демонстрационный проект. Кофейня и адрес вымышлены.</small></div></footer>
+
+<dialog aria-labelledby="title"><div class="cap"><h2 id="title"></h2><button class="close" aria-label="Закрыть">×</button></div><div id="content"></div></dialog><div role="status" id="notice"></div><script src="app.js"></script>
+</body>
+</html>
+

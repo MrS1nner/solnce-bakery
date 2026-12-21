@@ -1,0 +1,23 @@
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+# Редакторы и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+# Временные файлы и результаты локальных проверок
+*.log
+*.tmp
+*.bak
+*.zip
+node_modules/
+.cache/
+playwright-report/
+test-results/
