@@ -349,3 +349,9 @@ dialog .sub{font-size:14px;line-height:1.45;margin:16px 0;color:#715b4d}
 }
 
 picture{display:contents}
+
+#grid{position:relative;align-content:start;overflow-anchor:none}
+#grid article[hidden]{display:none!important}
+#grid .filter-exit{position:absolute;pointer-events:none;z-index:1}
+
+#grid.filtering{overflow:clip;overflow-clip-margin:5px}

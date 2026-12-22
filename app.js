@@ -18,14 +18,15 @@ function controls(i) {
   return cart[i] ? '<div class="qty"><button data-minus="' + i + '" aria-label="Уменьшить количество — ' + name + '">−</button>' + cart[i] + '<button data-plus="' + i + '" aria-label="Увеличить количество — ' + name + '">+</button></div>' : '<button class="add" data-plus="' + i + '" aria-label="Добавить в корзину — ' + name + '">+</button>'
 }
 let renderedTab
+let filterAnimations = []
 function render(changed) {
   const count = $('#count'), next = String(cart.reduce((a, b) => a + b, 0))
   if (count.textContent !== next) {
     count.textContent = next
     if (!reduced.matches) count.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.24)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-in-out' })
   }
-  // Preserve the card nodes and any in-flight entry animations on cart edits.
-  if (renderedTab === tab) {
+  // Build the menu once; cart edits never replace product cards.
+  if (renderedTab !== undefined) {
     for (const button of grid.querySelectorAll('[data-plus]')) {
       const i = Number(button.dataset.plus)
       if (changed == null || i === changed) (button.closest('.qty') || button).outerHTML = controls(i)
@@ -34,7 +35,7 @@ function render(changed) {
   }
   renderedTab = tab
   $('#tabs').innerHTML = ['Всё', 'Выпечка', 'Кофе', 'Десерты'].map((t, i) => '<button data-tab="' + i + '" aria-pressed="' + (tab === i) + '">' + t + '</button>').join('')
-  $('#grid').innerHTML = data.map(([name, desc, price], i) => tab && Math.floor(i / 3) !== tab - 1 ? '' : '<article><div class="pic"><img loading="lazy" decoding="async" fetchpriority="low" width="406" height="406" sizes="(max-width:540px) 90vw, (max-width:780px) calc(45vw - 8px), (max-width:1000px) 29.2vw, min(27.8vw, 406px)" srcset="images/item' + i + '-288.webp 288w, ' + photos[i] + ' 406w" src="' + photos[i] + '" alt=""></div><h3>' + name + '</h3><p>' + desc.replace(/ (г|мл)$/, ' $1').replace(' · ', ' · ') + '</p><div class="row"><strong>' + money(price) + '</strong>' + controls(i) + '</div></article>').join('')
+  $('#grid').innerHTML = data.map(([name, desc, price], i) => '<article data-product="' + i + '"><div class="pic"><img loading="lazy" decoding="async" fetchpriority="low" width="406" height="406" sizes="(max-width:540px) 90vw, (max-width:780px) calc(45vw - 8px), (max-width:1000px) 29.2vw, min(27.8vw, 406px)" srcset="images/item' + i + '-288.webp 288w, ' + photos[i] + ' 406w" src="' + photos[i] + '" alt=""></div><h3>' + name + '</h3><p>' + desc.replace(/ (г|мл)$/, ' $1').replace(' · ', ' · ') + '</p><div class="row"><strong>' + money(price) + '</strong>' + controls(i) + '</div></article>').join('')
   trackEntries()
 }
 const mobile = matchMedia('(max-width:780px)')
@@ -50,16 +51,62 @@ function navigation(open) {
   document.body.classList.toggle('navigating', open)
 }
 function category(t) {
-  if (mobile.matches) {
-    const top = grid.getBoundingClientRect().top + scrollY - $('header').offsetHeight - $('#tabs').offsetHeight - 12
-    window.scrollTo({ top, behavior: 'instant' })
+  if (t === tab) return
+  const cards = [...grid.querySelectorAll('article[data-product]')]
+  const old = new Map(cards.filter(card => !card.hidden).map(card => [card, card.getBoundingClientRect()]))
+  const from = grid.getBoundingClientRect()
+  const target = card => !t || Math.floor(Number(card.dataset.product) / 3) === t - 1
+  const motion = !reduced.matches && !!Element.prototype.animate
+  // Capture current geometry before cancelling animations from any previous filter.
+  filterAnimations.forEach(animation => animation.cancel())
+  filterAnimations = []
+  grid.classList.remove('filtering')
+  grid.querySelectorAll('.filter-exit').forEach(card => card.remove())
+  cards.forEach(showNow)
+  tab = t
+  $('#tabs').querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-pressed', String(i === tab)))
+  const shelf = $('#tabs').getBoundingClientRect().bottom
+  const ghosts = []
+  for (const card of cards) {
+    const rect = old.get(card)
+    if (motion && rect && !target(card) && rect.bottom > 0 && rect.top < innerHeight) {
+      const ghost = card.cloneNode(true)
+      ghost.removeAttribute('data-product')
+      ghost.classList.add('filter-exit')
+      ghost.setAttribute('aria-hidden', 'true')
+      ghost.inert = true
+      Object.assign(ghost.style, { left: (rect.left - from.left) + 'px', top: (rect.top - from.top) + 'px', width: rect.width + 'px', height: rect.height + 'px' })
+      ghosts.push(ghost)
+    }
+    card.hidden = !target(card)
   }
-  if (t !== tab) {
-    tab = t
-    render()
-    const button = $('[data-tab="' + tab + '"]')
-    button.focus({ preventScroll: true })
-    if (!reduced.matches) button.animate([{ opacity: .6, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 260 })
+  const to = grid.getBoundingClientRect()
+  const visible = cards.filter(target)
+  if (motion) {
+    const options = { duration: 380, easing: 'cubic-bezier(.3,.65,.3,1)' }
+    for (const card of visible) {
+      const before = old.get(card), after = card.getBoundingClientRect()
+      const frames = before ? [{ transform: 'translate(' + (before.left-after.left) + 'px,' + (before.top-after.top) + 'px)' }, { transform:'none' }] : [{ opacity:0, transform:'translateY(12px)' }, { opacity:1, transform:'none' }]
+      filterAnimations.push(card.animate(frames, options))
+    }
+    for (const ghost of ghosts) {
+      grid.append(ghost)
+      const animation = ghost.animate([{ opacity:1 },{ opacity:0 }], { duration:190, easing:'ease-out' })
+      animation.onfinish = () => ghost.remove()
+      filterAnimations.push(animation)
+    }
+    if (Math.abs(from.height - to.height) > 1) {
+      grid.classList.add('filtering')
+      const animation = grid.animate([{ height:from.height+'px' },{ height:to.height+'px' }], options)
+      animation.onfinish = () => grid.classList.remove('filtering')
+      filterAnimations.push(animation)
+    }
+  }
+  targets = targets.filter(el => !el.matches('article[data-product]') || !el.hidden)
+  visible.forEach((card,i) => {card.dataset.columnIndex=i;if(!targets.includes(card))targets.push(card)})
+  // Only scroll when the new category would otherwise be completely above the sticky shelf.
+  if (mobile.matches && to.bottom <= shelf + 24) {
+    window.scrollTo({ top: Math.max(0, to.top + scrollY - $('header').offsetHeight - $('#tabs').offsetHeight - 12), behavior: motion ? 'smooth' : 'instant' })
   }
 }
 
@@ -248,7 +295,7 @@ function trackEntries() {
   if (!Element.prototype.animate) return
   for (const el of targets) if (!el.isConnected) showNow(el)
   const previous = new Set(targets)
-  targets = [...document.querySelectorAll('.heading,article,.copy,.frame,#visit h2,.details')]
+  targets = [...document.querySelectorAll('.heading,article:not([hidden]):not(.filter-exit),.copy,.frame,#visit h2,.details')]
     ;[...grid.children].forEach((el, i) => el.dataset.columnIndex = i)
   for (const el of targets) if (!previous.has(el) && !reduced.matches) {
     pending.add(el)
@@ -266,6 +313,6 @@ addEventListener('resize', schedule)
 document.addEventListener('focusin', e => {
   for (const el of pending) if (el.contains(e.target)) showNow(el)
 })
-reduced.addEventListener('change', () => updateEntries(true))
+reduced.addEventListener('change', () => {filterAnimations.forEach(animation => animation.cancel());filterAnimations=[];grid.classList.remove('filtering');grid.querySelectorAll('.filter-exit').forEach(card => card.remove());updateEntries(true)})
 placeTabs()
 render()
